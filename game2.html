@@ -12,62 +12,70 @@
   --ink:#060606;--paper:#edeae3;
   --g1:#101010;--g2:#1c1c1c;--g3:#2e2e2e;--g4:#525252;--g5:#888;--g6:#c4c4c4;
   --gp:#15803d;--gpl:#4ade80;--gdim:#061610;--gmid:#0d3a1c;
-  --red:#b91c1c;--amber:#d97706;
-}
-
-/* Player accent colours (6 slots) */
-:root{
-  --c0:#22c55e; --c0d:#061a0c;
-  --c1:#60a5fa; --c1d:#061222;
-  --c2:#f472b6; --c2d:#1e0612;
-  --c3:#fb923c; --c3d:#1e0a02;
-  --c4:#a78bfa; --c4d:#0e0820;
-  --c5:#facc15; --c5d:#1a1502;
+  --gp1:#22c55e;--gp2:#86efac;--red:#b91c1c;--amber:#d97706;
 }
 
 body{background:var(--ink);color:var(--paper);font-family:'IBM Plex Mono',monospace;
   min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  padding:16px 12px 64px;position:relative;overflow-x:hidden}
+  padding:16px 12px 60px;position:relative;overflow-x:hidden}
+
 body::before{content:'';position:fixed;inset:0;
   background-image:linear-gradient(rgba(255,255,255,.009) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.009) 1px,transparent 1px);
+    linear-gradient(90deg,rgba(255,255,255,.009) 1px,transparent 1px);
   background-size:22px 22px;pointer-events:none;z-index:0}
 body::after{content:'';position:fixed;inset:0;
   background:radial-gradient(ellipse at 50% 25%,transparent 25%,rgba(0,0,0,.85) 100%);
   pointer-events:none;z-index:0}
 
-#root{position:relative;z-index:1;width:100%;max-width:960px;
+#root{position:relative;z-index:1;width:100%;max-width:900px;
   display:flex;flex-direction:column;align-items:center;gap:14px}
 
-/* ── MASTHEAD ── */
-.masthead{width:100%;border-bottom:1px solid var(--g2);padding-bottom:10px;text-align:center}
-.game-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,9vw,86px);
+/* ── HEADER ── */
+.masthead{width:100%;border-bottom:1px solid var(--g2);padding-bottom:10px;text-align:center;position:relative}
+.game-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(42px,9vw,88px);
   letter-spacing:12px;color:var(--paper);line-height:1}
 .game-sub{font-size:8px;letter-spacing:8px;color:var(--g3);text-transform:uppercase;margin-top:3px}
+.score-badge{position:absolute;right:0;top:50%;transform:translateY(-50%);
+  display:flex;gap:8px;align-items:center}
+.sb-item{border:1px solid var(--g2);padding:5px 10px;text-align:center;font-size:9px;color:var(--g4)}
+.sb-item span{display:block;font-family:'Bebas Neue',sans-serif;font-size:20px;
+  letter-spacing:2px;color:var(--paper);line-height:1}
 
 /* ── SCREENS ── */
 .screen{display:none;width:100%}
 .screen.active{display:flex;flex-direction:column;align-items:center;gap:12px}
 
-/* ── PANELS ── */
+/* ── BUTTONS ── */
+.btn-primary{width:100%;background:var(--paper);border:none;color:var(--ink);
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:8px;
+  padding:15px;cursor:pointer;transition:background .14s;margin-top:4px}
+.btn-primary:hover{background:var(--g6)}
+.btn-ghost{width:100%;background:transparent;border:1px solid var(--g3);color:var(--g5);
+  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:6px;
+  padding:12px;cursor:pointer;transition:all .14s;margin-top:6px}
+.btn-ghost:hover{border-color:var(--paper);color:var(--paper)}
+.btn-sm{background:transparent;border:1px solid var(--g3);color:var(--g5);
+  font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:4px;
+  padding:8px 16px;cursor:pointer;transition:all .14s}
+.btn-sm:hover{border-color:var(--paper);color:var(--paper)}
+
+/* ── SETUP + CUSTOMIZE (merged) ── */
+.setup-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:780px}
+.setup-left{display:flex;flex-direction:column;gap:10px}
+.setup-right{display:flex;flex-direction:column;gap:10px}
+
 .panel{border:1px solid var(--g2);padding:22px}
 .panel-title{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:6px;
   color:var(--g4);margin-bottom:12px;border-bottom:1px solid var(--g2);padding-bottom:8px}
 
-/* ── BUTTONS ── */
-.btn-primary{width:100%;background:var(--paper);border:none;color:var(--ink);
-  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:8px;
-  padding:15px;cursor:pointer;transition:background .14s;margin-top:6px}
-.btn-primary:hover{background:var(--g6)}
-
-/* ── CODE FEED ── */
+/* code feed */
 .code-feed{background:var(--g1);border:1px solid var(--g2);padding:9px 13px;
   display:flex;flex-direction:column;gap:3px}
 .cf-line{font-size:7px;letter-spacing:1px;color:var(--g3);white-space:nowrap;overflow:hidden;
   animation:type-in .5s steps(50,end) both}
 @keyframes type-in{from{max-width:0;opacity:0}to{max-width:100%;opacity:1}}
 
-/* ── DIFFICULTY ── */
+/* difficulty */
 .diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
 .diff-btn{background:var(--g1);border:1px solid var(--g2);color:var(--g5);
   font-family:'IBM Plex Mono',monospace;padding:12px 4px 10px;
@@ -77,94 +85,116 @@ body::after{content:'';position:fixed;inset:0;
 .diff-btn .db-nm{display:block;font-size:9px;text-transform:uppercase;letter-spacing:2px}
 .diff-btn .db-nd{display:block;font-size:7px;color:var(--g3);letter-spacing:2px;margin-top:2px}
 .diff-btn:hover,.diff-btn.sel{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-.diff-btn.sel .db-sz,.diff-btn:hover .db-sz,.diff-btn.sel .db-nm,.diff-btn:hover .db-nm{color:var(--ink)}
+.diff-btn.sel .db-sz,.diff-btn:hover .db-sz{color:var(--ink)}
 .diff-btn.sel .db-nd,.diff-btn:hover .db-nd{color:var(--g4)}
+
+/* diff info */
 .diff-info{font-size:8px;letter-spacing:1px;color:var(--g4);line-height:1.8;
   border:1px solid var(--g2);padding:10px 12px;background:var(--g1)}
 
-/* ── PLAYER COUNT PICKER ── */
-.count-row{display:flex;align-items:center;justify-content:center;gap:14px;
-  padding:16px 0 8px}
-.count-btn{width:38px;height:38px;background:var(--g1);border:1px solid var(--g3);
-  color:var(--paper);font-family:'Bebas Neue',sans-serif;font-size:22px;
-  cursor:pointer;transition:all .14s;display:flex;align-items:center;justify-content:center}
-.count-btn:hover{border-color:var(--paper);background:var(--g2)}
-.count-val{font-family:'Bebas Neue',sans-serif;font-size:46px;letter-spacing:4px;
-  color:var(--paper);min-width:52px;text-align:center;line-height:1}
-.count-lbl{font-size:8px;letter-spacing:4px;color:var(--g4);text-align:center;margin-bottom:4px;text-transform:uppercase}
-
-/* ── CUSTOMIZE CARDS ── */
-.cust-grid{display:grid;gap:10px;width:100%;max-width:720px}
-.p-cust-card{border:1px solid var(--g2);padding:14px;display:flex;flex-direction:column;gap:10px;
-  position:relative;overflow:hidden}
-.p-cust-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+/* player card */
+.p-cust-card{border:1px solid var(--g2);padding:16px;display:flex;flex-direction:column;gap:10px}
 .p-cust-header{display:flex;align-items:center;gap:10px}
-.p-cust-preview{font-size:28px;width:44px;height:44px;border:1px solid var(--g2);
+.p-cust-preview{font-size:32px;width:48px;height:48px;border:1px solid var(--g2);
   display:flex;align-items:center;justify-content:center;background:var(--g1);flex-shrink:0}
 .p-cust-info{flex:1}
 .p-cust-label{font-size:7px;letter-spacing:4px;color:var(--g4);text-transform:uppercase;margin-bottom:3px}
 .p-cust-name-input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--g3);
-  color:var(--paper);font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;
+  color:var(--paper);font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;
   padding:3px 0;outline:none;text-transform:uppercase;transition:border-color .14s}
-.p-cust-name-input:focus{border-color:var(--paper)}
-.color-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;display:inline-block}
-.emoji-row{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
-.e-opt{font-size:14px;padding:4px 2px;cursor:pointer;text-align:center;background:var(--g1);
+.p-cust-name-input:focus{border-color:var(--gp1)}
+.emoji-row{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.e-opt{font-size:15px;padding:4px 2px;cursor:pointer;text-align:center;background:var(--g1);
   border:1px solid var(--g2);transition:all .12s;line-height:1.2}
 .e-opt:hover{background:var(--g2);border-color:var(--g3);transform:scale(1.1)}
-.e-opt.picked{border-color:var(--paper)}
+.e-opt.picked{background:var(--gmid);border-color:var(--gp1);transform:scale(1.05)}
+
+/* ── START SELECT ── */
+.start-box{width:100%;max-width:520px;border:1px solid var(--g2);padding:26px;text-align:center}
+.ss-q{font-family:'Bebas Neue',sans-serif;font-size:clamp(16px,4vw,24px);letter-spacing:4px;margin-bottom:5px}
+.ss-s{font-size:8px;letter-spacing:4px;color:var(--g4);margin-bottom:20px;text-transform:uppercase}
+.vote-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.v-card{border:1px solid var(--g2);padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.v-card .vc-tok{font-size:26px;line-height:1}
+.v-card .vc-nm{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:3px;color:var(--paper)}
+.v-card .vc-st{font-size:8px;letter-spacing:3px;color:var(--gp1);min-height:12px}
+.vb{font-family:'Bebas Neue',sans-serif;font-size:10px;letter-spacing:3px;
+  padding:8px 12px;cursor:pointer;transition:all .14s;width:100%}
+.vb-y{background:var(--paper);border:1px solid var(--paper);color:var(--ink)}
+.vb-y:hover{background:var(--g6)}
+.vb-y:disabled{background:var(--g2);border-color:var(--g2);color:var(--g4);cursor:default}
+.vb-n{background:transparent;border:1px solid var(--g2);color:var(--g4)}
+.vb-n:hover{border-color:var(--paper);color:var(--paper)}
+.vb-n:disabled{opacity:.25;cursor:default}
+
+/* ── COIN ── */
+.coin-box{width:100%;max-width:440px;border:1px solid var(--g2);padding:30px 24px;text-align:center}
+.coin-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:6px;margin-bottom:5px}
+.coin-desc{font-size:8px;letter-spacing:2px;color:var(--g4);margin-bottom:18px;text-transform:uppercase;line-height:1.7}
+.coin-face{width:70px;height:70px;border:2px solid var(--paper);border-radius:50%;
+  margin:0 auto 18px;display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--paper)}
+.coin-face.spin{animation:cspin 1.3s ease-out}
+@keyframes cspin{0%{transform:rotateY(0) scale(1)}25%{transform:rotateY(180deg) scale(.8)}
+  50%{transform:rotateY(360deg) scale(1.1)}75%{transform:rotateY(540deg) scale(.9)}100%{transform:rotateY(720deg) scale(1)}}
+.ht-btns{display:flex;gap:10px;justify-content:center}
+.ht-btn{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:5px;
+  padding:11px 22px;cursor:pointer;background:transparent;border:1px solid var(--g2);
+  color:var(--g4);transition:all .14s}
+.ht-btn:hover{border-color:var(--paper);color:var(--paper)}
+.ht-btn.chosen{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.coin-result{margin-top:14px;font-family:'Bebas Neue',sans-serif;font-size:16px;
+  letter-spacing:4px;color:var(--gp1);min-height:22px;animation:fi .4s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
 /* ── ANNOUNCE ── */
 .ann-box{width:100%;max-width:440px;border:1px solid var(--g2);padding:36px 24px;text-align:center}
-.ann-tok{font-size:52px;display:block;margin-bottom:8px;animation:ain .6s cubic-bezier(.34,1.56,.64,1)}
-.ann-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,5vw,44px);
+.ann-tok{font-size:48px;display:block;margin-bottom:8px;animation:ain .6s cubic-bezier(.34,1.56,.64,1)}
+.ann-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,5vw,44px);
   letter-spacing:5px;color:var(--paper);animation:ain .6s .1s both cubic-bezier(.34,1.56,.64,1)}
 .ann-sm{font-size:8px;letter-spacing:5px;color:var(--g4);text-transform:uppercase;margin:6px 0 20px}
 @keyframes ain{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 
-/* ── MULTI-PLAYER HUD ── */
-.mp-hud{display:flex;gap:8px;width:100%;flex-wrap:wrap;justify-content:center}
-.mp-card{border:1px solid var(--g2);padding:9px 12px;flex:1;min-width:90px;max-width:180px;
-  position:relative;overflow:hidden;transition:border-color .2s,background .2s}
-.mp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
-  transition:opacity .2s;opacity:0}
-.mp-card.active-turn{background:rgba(255,255,255,.02)}
-.mp-card.active-turn::before{opacity:1}
-.mp-card.eliminated{opacity:.3}
-.mc-lbl{font-size:6px;letter-spacing:3px;color:var(--g3);text-transform:uppercase;margin-bottom:2px}
-.mc-row{display:flex;align-items:center;gap:5px}
-.mc-tok{font-size:16px;line-height:1}
-.mc-name{font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mc-stat{font-size:7px;color:var(--g4);margin-top:2px;letter-spacing:1px;min-height:10px}
-.mc-streak{font-size:7px;letter-spacing:2px;min-height:10px}
-.mc-wrongs{font-size:7px;color:var(--amber);letter-spacing:1px;min-height:10px}
-.mc-tbar-wrap{height:2px;background:var(--g2);margin-top:5px;overflow:hidden}
-.mc-tbar{height:100%;width:100%;transition:width linear}
+/* ── GAME HUD ── */
+.game-hud{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;width:100%;align-items:start}
+.phud{border:1px solid var(--g2);padding:10px 12px;position:relative;overflow:hidden;transition:border-color .2s}
+.phud.active-turn{border-color:var(--gp)}
+.phud.active-turn::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gp)}
+.phud-lbl{font-size:7px;letter-spacing:4px;color:var(--g3);text-transform:uppercase;margin-bottom:2px}
+.phud-row{display:flex;align-items:center;gap:6px}
+.phud-tok{font-size:18px;line-height:1}
+.phud-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--paper)}
+.phud-stat{font-size:8px;color:var(--g4);margin-top:3px;min-height:12px;letter-spacing:1px}
+.phud-streak{font-size:8px;color:var(--gp);letter-spacing:2px;min-height:11px;margin-top:1px}
+.phud-wrongs{font-size:8px;color:var(--amber);letter-spacing:1px;min-height:11px}
+.phud-p2 .phud-lbl,.phud-p2 .phud-stat,.phud-p2 .phud-streak,.phud-p2 .phud-wrongs{text-align:right}
+.phud-p2 .phud-row{flex-direction:row-reverse}
+.tbwrap{height:2px;background:var(--g2);margin-top:6px;overflow:hidden}
+.tbar{height:100%;background:var(--gp);width:100%;transition:width 5s linear}
 
-/* center timer */
-.hud-center{text-align:center;flex-shrink:0}
+.hud-center{text-align:center}
 .hud-phase{font-size:7px;letter-spacing:5px;color:var(--g4);text-transform:uppercase;margin-bottom:4px}
 .ring-wrap{width:50px;height:50px;position:relative;margin:0 auto}
 .ring-wrap svg{transform:rotate(-90deg)}
 .r-track{fill:none;stroke:var(--g2);stroke-width:3}
-.r-prog{fill:none;stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.r-prog{fill:none;stroke:var(--gp);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
 .ring-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font-family:'Bebas Neue',sans-serif;font-size:20px;line-height:1}
+  font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--paper);line-height:1}
 
 /* ── TURN BANNER ── */
 .turn-banner{width:100%;padding:6px 12px;text-align:center;
   font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:5px;
-  border:1px solid transparent;transition:all .25s;min-height:32px;
-  display:flex;align-items:center;justify-content:center}
-.bn-mem{border-color:var(--gp);color:var(--gp);background:rgba(21,128,61,.04)}
-.bn-penalty{border-color:var(--red);color:var(--red);background:rgba(185,28,28,.04)}
+  border:1px solid transparent;transition:all .25s;min-height:32px;display:flex;
+  align-items:center;justify-content:center;gap:8px}
+.turn-banner.p1-on{border-color:var(--gp1);color:var(--gp1);background:rgba(34,197,94,.03)}
+.turn-banner.p2-on{border-color:var(--gp2);color:var(--gp2);background:rgba(134,239,172,.03)}
+.turn-banner.penalty{border-color:var(--red);color:var(--red);background:rgba(185,28,28,.04)}
+.turn-banner.mem-phase{border-color:var(--gp);color:var(--gp);background:rgba(21,128,61,.04)}
 
-/* ── PROGRESS ── */
-.prog-wrap{width:100%}
-.prog-bar{width:100%;background:var(--g2);height:3px}
-.prog-fill{height:100%;width:0%;transition:width .3s ease}
-.prog-row{display:flex;justify-content:space-between;margin-top:4px;
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap{width:100%;background:var(--g2);height:3px;position:relative}
+.progress-bar-fill{height:100%;background:var(--gp);transition:width .4s ease}
+.progress-label{display:flex;justify-content:space-between;margin-top:4px;
   font-size:7px;letter-spacing:2px;color:var(--g4)}
 
 /* ── MAZE ── */
@@ -177,54 +207,56 @@ body::after{content:'';position:fixed;inset:0;
 #maze{display:grid;gap:2px;background:var(--g2)}
 
 /* ── CELLS ── */
-.cell{background:#090909;position:relative;cursor:pointer;
-  transition:background .1s,box-shadow .1s,transform .07s;
+.cell{background:#0a0a0a;position:relative;cursor:pointer;
+  transition:background .1s,box-shadow .1s,transform .08s;
   display:flex;align-items:center;justify-content:center;user-select:none;overflow:hidden}
-.cell:hover{background:#151515}
+.cell:hover{background:#161616}
 .cell.path-show{background:var(--gdim);box-shadow:inset 0 0 0 1px var(--gp)}
 .cell.path-show::after{content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at center,rgba(21,128,61,.2) 0%,transparent 70%);
+  background:radial-gradient(circle at center,rgba(21,128,61,.25) 0%,transparent 70%);
   animation:pglow .9s ease-in-out infinite alternate}
-@keyframes pglow{from{opacity:.35}to{opacity:1}}
-.cell.start-c{background:#04100608}
-.cell.end-c{background:#04100608;animation:epulse 1.4s infinite alternate}
-@keyframes epulse{from{background:#04100608}to{background:#0c2810}}
+@keyframes pglow{from{opacity:.4}to{opacity:1}}
+.cell.start-c{background:#050d07}
+.cell.end-c{background:#050d07;animation:epulse 1.4s infinite alternate}
+@keyframes epulse{from{background:#050d07}to{background:#0e2a13}}
 .cell.start-c::after{content:'S';color:var(--gp);font-size:10px;position:absolute;z-index:2;
   font-family:'Bebas Neue',sans-serif;letter-spacing:1px}
 .cell.end-c::after{content:'E';color:var(--gp);font-size:10px;position:absolute;z-index:2;
   font-family:'Bebas Neue',sans-serif;letter-spacing:1px;animation:eglow 1.4s infinite alternate}
 @keyframes eglow{from{text-shadow:none}to{text-shadow:0 0 6px var(--gp)}}
-.cell.occupied{box-shadow:inset 0 0 0 2px var(--cell-accent)}
-.cell.blocked{background:#030503;cursor:not-allowed;opacity:.25}
+.cell.p1{background:var(--gmid);box-shadow:inset 0 0 0 2px var(--gp1)}
+.cell.p2{background:var(--gdim);box-shadow:inset 0 0 0 2px var(--gp2)}
+.cell.both{background:#193820;box-shadow:inset 0 0 0 2px var(--gpl)}
+.player-icon{position:absolute;z-index:2;line-height:1;pointer-events:none}
+.cell.blocked{background:#040504;cursor:not-allowed;opacity:.28}
 .cell.hint{box-shadow:inset 0 0 0 1px var(--g3);background:#111}
 .cell.wrong-anim{animation:wroq .65s ease-out forwards}
 @keyframes wroq{0%{background:var(--red);box-shadow:0 0 10px rgba(185,28,28,.9)}
-  40%{background:#2a0606}80%{background:#110202}100%{background:#090909;box-shadow:none}}
+  40%{background:#300808}80%{background:#140404}100%{background:#0a0a0a;box-shadow:none}}
 .cell.ok-anim{animation:okq .2s ease-out}
 @keyframes okq{0%{background:var(--gp);transform:scale(1.1)}100%{}}
-.player-icon{position:absolute;z-index:2;line-height:1;pointer-events:none;
-  font-size:var(--icon-size,14px)}
 
 /* ── VEIL ── */
 #veil{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   background:rgba(0,0,0,.6);z-index:10;pointer-events:none}
 .veil-inner{text-align:center}
-.veil-txt{font-family:'Bebas Neue',sans-serif;font-size:clamp(12px,3vw,19px);
+.veil-txt{font-family:'Bebas Neue',sans-serif;font-size:clamp(13px,3vw,20px);
   letter-spacing:5px;color:var(--gp);animation:vblink .7s infinite alternate;
   text-shadow:0 0 14px rgba(21,128,61,.5)}
-@keyframes vblink{from{opacity:.45}to{opacity:1}}
-.veil-count{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,7vw,50px);
+@keyframes vblink{from{opacity:.5}to{opacity:1}}
+.veil-count{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,7vw,52px);
   color:var(--paper);display:block;margin-top:4px;line-height:1}
 
-/* ── KEYS ── */
+/* ── CONTROLS ── */
 .ctrl-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
   font-size:7px;color:var(--g3);letter-spacing:3px;
   border-top:1px solid var(--g1);padding-top:8px;width:100%}
-kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
-  font-family:'IBM Plex Mono',monospace;font-size:7px;padding:1px 5px;border-radius:1px;margin:0 1px}
+kbd{display:inline-block;border:1px solid var(--g2);background:var(--g1);
+  color:var(--g4);font-family:'IBM Plex Mono',monospace;font-size:7px;
+  padding:1px 5px;border-radius:1px;margin:0 1px}
 
 /* ── TOAST ── */
-#toast{position:fixed;bottom:20px;left:50%;
+#toast{position:fixed;bottom:22px;left:50%;
   transform:translateX(-50%) translateY(90px);
   background:var(--paper);color:var(--ink);font-family:'IBM Plex Mono',monospace;
   font-size:10px;padding:10px 20px;max-width:360px;text-align:center;
@@ -233,24 +265,28 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
 #toast.show{transform:translateX(-50%) translateY(0)}
 
 /* ── WIN ── */
-.win-wrap{width:100%;max-width:520px;border:1px solid var(--gp);padding:38px 26px;
+.win-wrap{width:100%;max-width:560px;border:1px solid var(--gp);padding:40px 28px;
   text-align:center;position:relative;overflow:hidden}
 .win-wrap::before{content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse at 50% 0%,rgba(21,128,61,.05) 0%,transparent 70%);pointer-events:none}
-.win-badge{font-size:54px;display:block;margin-bottom:8px;
+  background:radial-gradient(ellipse at 50% 0%,rgba(21,128,61,.06) 0%,transparent 70%);pointer-events:none}
+.win-tok{font-size:52px;display:block;margin-bottom:8px;
   animation:badgein .8s cubic-bezier(.34,1.56,.64,1);
-  filter:drop-shadow(0 0 12px rgba(21,128,61,.4))}
+  filter:drop-shadow(0 0 12px rgba(21,128,61,.5))}
 @keyframes badgein{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:scale(1);opacity:1}}
-.win-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(20px,5vw,44px);
-  letter-spacing:4px;animation:wsl .5s .3s both;line-height:1.1}
+.win-headline{font-family:'Bebas Neue',sans-serif;font-size:clamp(22px,5vw,46px);
+  letter-spacing:4px;color:var(--paper);animation:wsl .5s .3s both;line-height:1.1}
 .win-tagline{font-size:8px;letter-spacing:7px;color:var(--gp);text-transform:uppercase;
   margin:5px 0 20px;animation:wsl .5s .5s both}
 @keyframes wsl{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.win-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
-  margin-bottom:18px;animation:wsl .5s .6s both}
+
+/* stats grid */
+.win-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px;animation:wsl .5s .6s both}
 .ws-item{border:1px solid var(--g2);padding:10px;text-align:center}
 .ws-label{font-size:7px;letter-spacing:3px;color:var(--g4);text-transform:uppercase;margin-bottom:4px}
-.ws-val{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px}
+.ws-val{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--paper)}
+.ws-val.green{color:var(--gp1)}
+.ws-val.amber{color:var(--amber)}
+
 .win-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;animation:wsl .5s .8s both}
 .win-btn{font-family:'Bebas Neue',sans-serif;font-size:12px;letter-spacing:5px;
   padding:12px 22px;cursor:pointer;transition:all .14s}
@@ -258,12 +294,25 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
 .wbp:hover{background:var(--g6)}
 .wbs{background:transparent;border:1px solid var(--g2);color:var(--g4)}
 .wbs:hover{border-color:var(--paper);color:var(--paper)}
+
+/* scoreboard strip */
+.scoreboard{width:100%;max-width:560px;display:grid;grid-template-columns:1fr auto 1fr;
+  border:1px solid var(--g2);overflow:hidden;animation:wsl .5s .9s both}
+.sc-cell{padding:10px 14px;text-align:center}
+.sc-cell.divider{border-left:1px solid var(--g2);border-right:1px solid var(--g2);
+  font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:3px;color:var(--g4);
+  display:flex;align-items:center;justify-content:center}
+.sc-cell .sc-name{font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;color:var(--paper)}
+.sc-cell .sc-score{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;color:var(--gp1)}
+.sc-cell .sc-label{font-size:7px;letter-spacing:3px;color:var(--g4);margin-top:2px}
+
 .particle{position:absolute;border-radius:1px;animation:pout 1.5s ease-out forwards;pointer-events:none}
 @keyframes pout{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--px),var(--py)) scale(0)}}
 
+/* ── MOBILE ── */
 @media(max-width:600px){
-  .cust-grid{grid-template-columns:1fr!important}
-  .emoji-row{grid-template-columns:repeat(6,1fr)}
+  .setup-grid{grid-template-columns:1fr}
+  .win-stats{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -272,18 +321,23 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
 
 <div class="masthead">
   <div class="game-title">MEMORY MATRIX</div>
-  <div class="game-sub">Multiplayer — Memory — Maze — Challenge</div>
+  <div class="game-sub">Two — Player — Cognitive — Challenge</div>
+  <div class="score-badge" id="score-badge" style="display:none">
+    <div class="sb-item"><span id="sb1">0</span>P1</div>
+    <div class="sb-item" style="font-size:8px;letter-spacing:2px;color:var(--g3);padding:5px 6px">WINS</div>
+    <div class="sb-item"><span id="sb2">0</span>P2</div>
+  </div>
 </div>
 
 <!-- ══ SETUP ══ -->
 <div class="screen active" id="s-setup">
-  <div class="code-feed" style="width:100%;max-width:560px">
-    <div class="cf-line" style="animation-delay:.05s">// memory_matrix v6.0 — 2 to 6 players</div>
-    <div class="cf-line" style="animation-delay:.25s">// maze: Wilson's loop-erased random walk → unbiased perfect maze</div>
-    <div class="cf-line" style="animation-delay:.45s;color:#0d3a1c">// wrong block → reset to start · next player's turn · sticky turns ↓</div>
+  <div class="code-feed" style="width:100%;max-width:540px">
+    <div class="cf-line" style="animation-delay:.05s">// memory_matrix v5.0 — select difficulty, customize players, then play</div>
+    <div class="cf-line" style="animation-delay:.25s">// maze: Wilson's loop-erased random walk → maximum winding guaranteed</div>
+    <div class="cf-line" style="animation-delay:.45s;color:#0d3a1c">// wrong block → full reset + opponent takes over · sticky turns ↓</div>
   </div>
 
-  <div class="panel" style="width:100%;max-width:560px">
+  <div class="panel" style="width:100%;max-width:540px">
     <div class="panel-title">// SELECT DIFFICULTY</div>
     <div class="diff-grid">
       <button class="diff-btn sel" onclick="pickDiff(this,'easy')">
@@ -296,30 +350,45 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
         <span class="db-sz">10×10</span><span class="db-nm">Hard</span><span class="db-nd">100 cells</span>
       </button>
     </div>
-    <div class="diff-info" id="diff-info">Easy — 5×5 grid · zigzag path · ~10–16 steps · great for first games.</div>
-    <button class="btn-primary" onclick="goCustomize()">NEXT — PLAYER SETUP →</button>
+    <div class="diff-info" id="diff-info">
+      Easy — 5×5 grid · path zigzags entire board · ~10–16 steps<br>
+      Good for first games and learning the flow.
+    </div>
+    <button class="btn-primary" onclick="goCustomize()">INITIALIZE GAME →</button>
   </div>
 </div>
 
 <!-- ══ CUSTOMIZE ══ -->
 <div class="screen" id="s-customize">
-  <div class="panel" style="width:100%;max-width:720px">
-    <div class="panel-title">// PLAYER SETUP</div>
-
-    <!-- Player count picker -->
-    <div class="count-lbl">Number of Players</div>
-    <div class="count-row">
-      <button class="count-btn" onclick="changeCount(-1)">−</button>
-      <div class="count-val" id="count-display">2</div>
-      <button class="count-btn" onclick="changeCount(1)">+</button>
+  <div class="panel" style="width:100%;max-width:540px">
+    <div class="panel-title">// PLAYER PROFILES</div>
+    <div style="display:flex;flex-direction:column;gap:10px" id="cust-cards">
+      <!-- built by JS -->
     </div>
-    <div style="font-size:7px;letter-spacing:2px;color:var(--g4);text-align:center;margin-bottom:18px">
-      2 – 6 PLAYERS SUPPORTED
-    </div>
-
-    <div class="cust-grid" id="cust-cards" style="grid-template-columns:1fr 1fr"></div>
-
     <button class="btn-primary" onclick="confirmCustomize()">CONFIRM &amp; CONTINUE →</button>
+  </div>
+</div>
+
+<!-- ══ START SELECT ══ -->
+<div class="screen" id="s-start-select">
+  <div class="start-box">
+    <div class="ss-q">WHO GOES FIRST?</div>
+    <div class="ss-s">Both vote — coin flip settles conflicts</div>
+    <div class="vote-row" id="vote-row"><!-- built by JS --></div>
+  </div>
+</div>
+
+<!-- ══ COIN FLIP ══ -->
+<div class="screen" id="s-coin">
+  <div class="coin-box">
+    <div class="coin-title">COIN FLIP</div>
+    <div class="coin-desc" id="coin-desc">Player 1 calls it. Loser starts first.</div>
+    <div class="coin-face" id="coinface">?</div>
+    <div class="ht-btns">
+      <button class="ht-btn" id="ht-H" onclick="callCoin('HEADS')">HEADS</button>
+      <button class="ht-btn" id="ht-T" onclick="callCoin('TAILS')">TAILS</button>
+    </div>
+    <div class="coin-result" id="coin-result"></div>
   </div>
 </div>
 
@@ -328,21 +397,53 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
   <div class="ann-box">
     <span class="ann-tok" id="ann-tok">▲</span>
     <div class="ann-big" id="ann-txt">Player 1 Goes First!</div>
-    <div class="ann-sm" id="ann-sub">Memorize the path — it disappears in 5 seconds</div>
+    <div class="ann-sm" id="ann-sub">Memorize the path</div>
     <button class="btn-primary" onclick="beginMemory()">START MEMORY PHASE</button>
   </div>
 </div>
 
 <!-- ══ GAME ══ -->
 <div class="screen" id="s-game">
+  <div class="game-hud">
+    <div class="phud" id="h1">
+      <div class="phud-lbl">Player One</div>
+      <div class="phud-row">
+        <div class="phud-tok" id="htok1">▲</div>
+        <div class="phud-name" id="hname1">P1</div>
+      </div>
+      <div class="phud-stat" id="st1">Waiting</div>
+      <div class="phud-streak" id="sk1"></div>
+      <div class="phud-wrongs" id="wr1"></div>
+      <div class="tbwrap" id="tb1w" style="display:none"><div class="tbar" id="tb1"></div></div>
+    </div>
+    <div class="hud-center">
+      <div class="hud-phase" id="hud-phase">MEMORIZE</div>
+      <div class="ring-wrap">
+        <svg width="50" height="50" viewBox="0 0 50 50">
+          <circle class="r-track" cx="25" cy="25" r="21"/>
+          <circle class="r-prog" id="ring" cx="25" cy="25" r="21"
+            stroke-dasharray="131.9" stroke-dashoffset="0"/>
+        </svg>
+        <div class="ring-num" id="ring-num">5</div>
+      </div>
+    </div>
+    <div class="phud phud-p2" id="h2">
+      <div class="phud-lbl">Player Two</div>
+      <div class="phud-row">
+        <div class="phud-tok" id="htok2">▽</div>
+        <div class="phud-name" id="hname2">P2</div>
+      </div>
+      <div class="phud-stat" id="st2">Waiting</div>
+      <div class="phud-streak" id="sk2"></div>
+      <div class="phud-wrongs" id="wr2"></div>
+      <div class="tbwrap" id="tb2w" style="display:none"><div class="tbar" id="tb2"></div></div>
+    </div>
+  </div>
 
-  <!-- Multi-player HUD -->
-  <div class="mp-hud" id="mp-hud"></div>
-
-  <!-- Progress bar -->
-  <div class="prog-wrap" style="width:100%">
-    <div class="prog-bar"><div class="prog-fill" id="prog-fill"></div></div>
-    <div class="prog-row"><span>START</span><span id="prog-label">0 / 0 STEPS</span></div>
+  <!-- Path progress -->
+  <div style="width:100%">
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="progress-label"><span id="prog-label-l">START</span><span id="prog-label-r">0 / 0 STEPS</span></div>
   </div>
 
   <div class="turn-banner" id="turn-banner"></div>
@@ -353,45 +454,49 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
     <div id="maze"></div>
     <div id="veil">
       <div class="veil-inner">
-        <div class="veil-txt">MEMORIZE THE PATH</div>
+        <div class="veil-txt" id="veil-txt">MEMORIZE THE PATH</div>
         <span class="veil-count" id="veil-count">5</span>
       </div>
     </div>
   </div>
 
   <div class="ctrl-row">
-    <span>Active player: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span>
-    <span>or click adjacent cell</span>
+    <span>Both Players: <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd></span>
+    <span>or click adjacent block</span>
   </div>
 </div>
 
 <!-- ══ WIN ══ -->
 <div class="screen" id="s-win">
   <div class="win-wrap" id="win-wrap">
-    <span class="win-badge" id="win-tok">🏆</span>
+    <span class="win-tok" id="win-tok">🏆</span>
     <div class="win-headline" id="win-h">Player 1 Wins!</div>
     <div class="win-tagline">MEMORY MATRIX CHAMPION</div>
-    <div class="win-stats">
-      <div class="ws-item">
-        <div class="ws-label">Path Length</div>
-        <div class="ws-val" id="ws-path" style="color:var(--c0)">—</div>
+
+    <div class="win-stats" id="win-stats">
+      <div class="ws-item"><div class="ws-label">Path Length</div><div class="ws-val green" id="ws-path">—</div></div>
+      <div class="ws-item"><div class="ws-label">Winner Mistakes</div><div class="ws-val amber" id="ws-mistakes">—</div></div>
+      <div class="ws-item"><div class="ws-label">Best Streak</div><div class="ws-val green" id="ws-streak">—</div></div>
+      <div class="ws-item"><div class="ws-label">Total Wrong Moves</div><div class="ws-val" id="ws-total">—</div></div>
+    </div>
+
+    <div class="scoreboard" id="scoreboard">
+      <div class="sc-cell" id="sc1">
+        <div class="sc-name" id="sc-n1">P1</div>
+        <div class="sc-score" id="sc-s1">0</div>
+        <div class="sc-label">wins</div>
       </div>
-      <div class="ws-item">
-        <div class="ws-label">Winner Mistakes</div>
-        <div class="ws-val" id="ws-mistakes" style="color:var(--amber)">—</div>
-      </div>
-      <div class="ws-item">
-        <div class="ws-label">Best Streak</div>
-        <div class="ws-val" id="ws-streak" style="color:var(--c0)">—</div>
-      </div>
-      <div class="ws-item">
-        <div class="ws-label">Total Mistakes</div>
-        <div class="ws-val" id="ws-total">—</div>
+      <div class="sc-cell divider">SERIES</div>
+      <div class="sc-cell" id="sc2">
+        <div class="sc-name" id="sc-n2">P2</div>
+        <div class="sc-score" id="sc-s2">0</div>
+        <div class="sc-label">wins</div>
       </div>
     </div>
-    <div class="win-btns">
+
+    <div class="win-btns" style="margin-top:16px">
       <button class="win-btn wbp" onclick="playAgain()">PLAY AGAIN</button>
-      <button class="win-btn wbs" onclick="goSetup()">NEW GAME</button>
+      <button class="win-btn wbs" onclick="goSetup()">CHANGE SETTINGS</button>
     </div>
   </div>
 </div>
@@ -400,27 +505,18 @@ kbd{border:1px solid var(--g2);background:var(--g1);color:var(--g4);
 <div id="toast"></div>
 
 <script>
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    CONSTANTS
-══════════════════════════════════════════════ */
+══════════════════════════════════════ */
 const SIZES = { easy:5, medium:7, hard:10 };
 const DIFF_INFO = {
-  easy:   'Easy — 5×5 grid · zigzag path · ~10–16 steps · great for first games.',
-  medium: 'Medium — 7×7 grid · winding corridors · ~18–28 steps · expect doubles.',
-  hard:   'Hard — 10×10 grid · deep maze · ~35–60 steps · visits every region.',
+  easy:   'Easy — 5×5 grid · path zigzags entire board · ~10–16 steps\nIdeal for first games and learning the flow.',
+  medium: 'Medium — 7×7 grid · long winding corridors · ~18–28 steps\nExpect doubling back and multi-turn spirals.',
+  hard:   'Hard — 10×10 grid · deep maze traversal · ~35–60 steps\nThe path visits nearly every region of the board.'
 };
-
-// 6 distinct accent colours, one per player slot
-const PLAYER_COLORS = ['#22c55e','#60a5fa','#f472b6','#fb923c','#a78bfa','#facc15'];
-const PLAYER_DARK   = ['#061a0c','#061222','#1e0612','#1e0a02','#0e0820','#1a1502'];
-
-const EMOJIS = [
-  '▲','▽','★','◆','●','■','♠','♣','♥','♦',
+const EMOJIS = ['▲','▽','★','◆','●','■','♠','♣','♥','♦',
   '🦊','🐺','🐉','🦁','🐯','🦅','🐙','🦄','🤖','👾',
-  '⚡','🔥','💀','🎯','⚔️','🛸','🧠','👁️','🌀','🎲',
-  '🐸','🦖','🦋','🐬','🦊','🎪','🧩','🎭','🚀','🌙',
-];
-
+  '⚡','🔥','💀','🎯','⚔️','🛸','🧠','👁️','🌀','🎲'];
 const QUIPS = [
   "You rocked that move… just kidding.",
   "Interesting choice. What made you pick that?",
@@ -436,48 +532,38 @@ const QUIPS = [
   "So close. So wrong.",
 ];
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    STATE
-══════════════════════════════════════════════ */
-let diff = 'easy';
-let numPlayers = 2;
+══════════════════════════════════════ */
+let pData = [
+  { name:'PLAYER 1', symbol:'▲' },
+  { name:'PLAYER 2', symbol:'▽' },
+];
 
-// pData: array of {name, symbol, color, colorDark}
-let pData = buildDefaultPData(2);
-
-// runtime game state
-let gs = 5;
+let diff = 'easy', gs = 5;
 let path = [], pathSet = new Set();
-// players[i] = {pos, blocked:Set, streak, maxStreak, wrongs}
-let players = [];
-let cur = 0;           // index of active player
+let players = [
+  { pos:0, blocked:new Set(), streak:0, maxStreak:0, wrongs:0 },
+  { pos:0, blocked:new Set(), streak:0, maxStreak:0, wrongs:0 },
+];
+let cur = 0, firstPlayer = 0;
 let phase = 'idle';
-let memTimer = null, turnTimer = null;
-let memSec = 5, turnSec = 5;
-let toastID = null, moving = false;
+let memTimer=null, turnTimer=null;
+let memSec=5, turnSec=5;
+let toastID=null, moving=false;
+let votes=[null,null];
+let seriesWins=[0,0];
+let leadingPlayer = 0; // track who's further ahead on path
 
-/* ══════════════════════════════════════════════
-   DEFAULT PLAYER DATA
-══════════════════════════════════════════════ */
-function buildDefaultPData(n) {
-  const defaults = ['PLAYER 1','PLAYER 2','PLAYER 3','PLAYER 4','PLAYER 5','PLAYER 6'];
-  const symbols  = ['▲','▽','★','◆','●','■'];
-  return Array.from({length:n}, (_,i) => ({
-    name:      defaults[i],
-    symbol:    symbols[i],
-    color:     PLAYER_COLORS[i],
-    colorDark: PLAYER_DARK[i],
-  }));
-}
-
-/* ══════════════════════════════════════════════
-   SETUP
-══════════════════════════════════════════════ */
+/* ══════════════════════════════════════
+   SETUP SCREEN INIT
+══════════════════════════════════════ */
 function pickDiff(btn, d) {
-  document.querySelectorAll('.diff-btn').forEach(b => b.classList.remove('sel'));
+  document.querySelectorAll('.diff-btn').forEach(b=>b.classList.remove('sel'));
   btn.classList.add('sel');
   diff = d;
-  document.getElementById('diff-info').textContent = DIFF_INFO[d];
+  document.getElementById('diff-info').innerHTML =
+    DIFF_INFO[d].replace('\n','<br>');
 }
 
 function goCustomize() {
@@ -485,67 +571,44 @@ function goCustomize() {
   showScreen('s-customize');
 }
 
-/* ══════════════════════════════════════════════
-   PLAYER COUNT PICKER
-══════════════════════════════════════════════ */
-function changeCount(delta) {
-  numPlayers = Math.min(6, Math.max(2, numPlayers + delta));
-  document.getElementById('count-display').textContent = numPlayers;
-  buildCustCards();
+function confirmCustomize() {
+  [0,1].forEach(pi=>{
+    const v=document.getElementById(`cname${pi}`).value.trim().toUpperCase();
+    pData[pi].name = v||`PLAYER ${pi+1}`;
+  });
+  proceedToStartSelect();
 }
 
-/* ══════════════════════════════════════════════
-   CUSTOMIZE CARDS
-══════════════════════════════════════════════ */
+/* ══════════════════════════════════════
+   CUSTOMIZE — inline on setup screen
+══════════════════════════════════════ */
 function buildCustCards() {
-  // Preserve existing names/symbols if already set
-  const prev = pData;
-  pData = buildDefaultPData(numPlayers);
-  for (let i = 0; i < Math.min(prev.length, numPlayers); i++) {
-    pData[i].name   = prev[i].name;
-    pData[i].symbol = prev[i].symbol;
-  }
-
   const wrap = document.getElementById('cust-cards');
   wrap.innerHTML = '';
-  // 2 columns for ≤4, 3 columns for 5-6
-  wrap.style.gridTemplateColumns = numPlayers <= 4 ? '1fr 1fr' : '1fr 1fr 1fr';
-
-  pData.forEach((pd, pi) => {
+  [0,1].forEach(pi => {
     const card = document.createElement('div');
     card.className = 'p-cust-card';
-    card.style.setProperty('--pc', pd.color);
-    card.style.borderColor = pd.color + '55';
     card.innerHTML = `
-      <style>#pc${pi}::before{background:var(--c${pi})}</style>
       <div class="p-cust-header">
-        <div class="p-cust-preview" id="cprev${pi}" style="border-color:${pd.color}44">${pd.symbol}</div>
+        <div class="p-cust-preview" id="cprev${pi}">${pData[pi].symbol}</div>
         <div class="p-cust-info">
-          <div class="p-cust-label" style="display:flex;align-items:center;gap:5px">
-            <span class="color-dot" style="background:${pd.color}"></span>
-            PLAYER ${pi+1}
-          </div>
+          <div class="p-cust-label">Player ${pi+1} Name</div>
           <input class="p-cust-name-input" id="cname${pi}" maxlength="10"
-            value="${pd.name}" placeholder="PLAYER ${pi+1}"
-            oninput="updatePName(${pi},this.value)"
-            style="--fcolor:${pd.color}">
+            value="${pData[pi].name}" placeholder="PLAYER ${pi+1}"
+            oninput="updatePName(${pi},this.value)">
         </div>
       </div>
       <div>
-        <div class="p-cust-label">Symbol</div>
+        <div class="p-cust-label" style="margin-bottom:5px">Symbol</div>
         <div class="emoji-row" id="egrid${pi}"></div>
       </div>
     `;
     wrap.appendChild(card);
-    card.id = `pc${pi}`;
-    card.style.setProperty('border-top-color', pd.color);
-    card.style.borderTopWidth = '2px';
 
     const grid = card.querySelector(`#egrid${pi}`);
     EMOJIS.forEach(em => {
       const b = document.createElement('button');
-      b.className = 'e-opt' + (em === pd.symbol ? ' picked' : '');
-      if (em === pd.symbol) b.style.borderColor = pd.color;
+      b.className = 'e-opt' + (em===pData[pi].symbol?' picked':'');
       b.textContent = em;
       b.onclick = () => pickSymbol(pi, em);
       grid.appendChild(b);
@@ -560,671 +623,600 @@ function updatePName(pi, val) {
 function pickSymbol(pi, em) {
   pData[pi].symbol = em;
   document.getElementById(`cprev${pi}`).textContent = em;
-  document.querySelectorAll(`#egrid${pi} .e-opt`).forEach(b => {
-    b.classList.toggle('picked', b.textContent === em);
-    b.style.borderColor = b.textContent === em ? pData[pi].color : '';
+  document.querySelectorAll(`#egrid${pi} .e-opt`).forEach(b=>
+    b.classList.toggle('picked', b.textContent===em));
+}
+
+/* ══════════════════════════════════════
+   START SELECT
+══════════════════════════════════════ */
+function proceedToStartSelect() {
+  votes=[null,null];
+  buildVoteRow();
+  showScreen('s-start-select');
+}
+
+function buildVoteRow() {
+  const row = document.getElementById('vote-row');
+  row.innerHTML = '';
+  [0,1].forEach(pi=>{
+    const c = document.createElement('div');
+    c.className = 'v-card';
+    c.innerHTML=`
+      <div class="vc-tok">${pData[pi].symbol}</div>
+      <div class="vc-nm">${pData[pi].name}</div>
+      <div class="vc-st" id="vst${pi}"></div>
+      <button class="vb vb-y" id="vy${pi}" onclick="vote(${pi},'yes')">YES — GO FIRST</button>
+      <button class="vb vb-n" id="vn${pi}" onclick="vote(${pi},'no')">NO — PASS</button>
+    `;
+    row.appendChild(c);
   });
 }
 
-function confirmCustomize() {
-  [0,1,2,3,4,5].slice(0, numPlayers).forEach(pi => {
-    const el = document.getElementById(`cname${pi}`);
-    if (el) pData[pi].name = el.value.trim().toUpperCase() || `PLAYER ${pi+1}`;
-  });
-  // Pick first player randomly
-  const fp = Math.floor(Math.random() * numPlayers);
-  doAnnounce(fp);
+function vote(pi, choice) {
+  votes[pi] = choice;
+  document.getElementById(`vst${pi}`).textContent = choice==='yes'?'✓ YES':'✗ NO';
+  document.getElementById(`vy${pi}`).disabled=true;
+  document.getElementById(`vn${pi}`).disabled=true;
+  if(choice==='yes') document.getElementById(`vy${pi}`).classList.add('chosen');
+  if(votes[0]!==null && votes[1]!==null) setTimeout(resolveVotes,400);
 }
 
-/* ══════════════════════════════════════════════
-   ANNOUNCE (who goes first)
-══════════════════════════════════════════════ */
-function doAnnounce(fp) {
-  cur = fp;
-  document.getElementById('ann-tok').textContent = pData[fp].symbol;
-  document.getElementById('ann-txt').textContent = `${pData[fp].name} GOES FIRST`;
-  document.getElementById('ann-sub').textContent =
-    numPlayers === 2
-      ? 'Memorize the path — it disappears in 5 seconds'
-      : `Turn order: ${pData.map(p=>p.name.split(' ')[0]).join(' → ')}`;
+function resolveVotes() {
+  const [v0,v1]=votes;
+  if(v0==='yes'&&v1==='yes') {
+    triggerCoin(`Both ${pData[0].name} & ${pData[1].name} said YES — coin decides who starts!`);
+  } else if(v0==='yes') {
+    firstPlayer=0; doAnnounce(0,`${pData[0].name} chose to start first`);
+  } else if(v1==='yes') {
+    firstPlayer=1; doAnnounce(1,`${pData[1].name} chose to start first`);
+  } else {
+    triggerCoin(`Both passed — ${pData[0].name} calls it. Loser starts first.`);
+  }
+}
+
+/* ══════════════════════════════════════
+   COIN FLIP
+══════════════════════════════════════ */
+function triggerCoin(desc) {
+  document.getElementById('coin-desc').textContent=desc;
+  document.getElementById('coin-result').textContent='';
+  document.getElementById('coinface').textContent='?';
+  document.getElementById('coinface').classList.remove('spin');
+  ['ht-H','ht-T'].forEach(id=>{
+    const b=document.getElementById(id);
+    b.disabled=false; b.classList.remove('chosen');
+  });
+  showScreen('s-coin');
+}
+
+function callCoin(call) {
+  document.getElementById('ht-H').disabled=true;
+  document.getElementById('ht-T').disabled=true;
+  document.getElementById(call==='HEADS'?'ht-H':'ht-T').classList.add('chosen');
+  const face=document.getElementById('coinface');
+  face.classList.add('spin');
+  setTimeout(()=>{
+    const result=Math.random()<.5?'HEADS':'TAILS';
+    face.textContent=result;
+    face.classList.remove('spin');
+    const p1won=(call===result);
+    firstPlayer=p1won?0:1;
+    document.getElementById('coin-result').textContent=
+      `${result}! ${pData[firstPlayer].name} starts.`;
+    setTimeout(()=>doAnnounce(firstPlayer,'Lost the toss — enters the maze first'),1200);
+  },1400);
+}
+
+/* ══════════════════════════════════════
+   ANNOUNCE
+══════════════════════════════════════ */
+function doAnnounce(pi, sub) {
+  document.getElementById('ann-tok').textContent=pData[pi].symbol;
+  document.getElementById('ann-txt').textContent=`${pData[pi].name} GOES FIRST`;
+  document.getElementById('ann-sub').textContent=sub;
   showScreen('s-announce');
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    BEGIN GAME
-══════════════════════════════════════════════ */
+══════════════════════════════════════ */
 function beginMemory() {
   gs = SIZES[diff];
   path = generatePath();
   pathSet = new Set(path);
-
-  players = pData.map(() => ({
-    pos: 0,
-    blocked: new Set(),
-    streak: 0,
-    maxStreak: 0,
-    wrongs: 0,
-  }));
-
+  players = [
+    {pos:0,blocked:new Set(),streak:0,maxStreak:0,wrongs:0},
+    {pos:0,blocked:new Set(),streak:0,maxStreak:0,wrongs:0},
+  ];
+  cur = firstPlayer;
   phase = 'memory';
   moving = false;
+  leadingPlayer = 0;
+
+  // Apply names/symbols to HUD
+  document.getElementById('htok1').textContent=pData[0].symbol;
+  document.getElementById('hname1').textContent=pData[0].name;
+  document.getElementById('htok2').textContent=pData[1].symbol;
+  document.getElementById('hname2').textContent=pData[1].name;
+  document.getElementById('wr1').textContent='';
+  document.getElementById('wr2').textContent='';
 
   showScreen('s-game');
-  buildHUD();
   buildGrid();
   updateProgress();
   startMemoryPhase();
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    MAZE — Wilson's Loop-Erased Random Walk
-══════════════════════════════════════════════ */
+   Produces unbiased perfect mazes with
+   genuinely long winding paths.
+══════════════════════════════════════ */
 function idx(r,c){return r*gs+c}
 function rowOf(i){return Math.floor(i/gs)}
 function colOf(i){return i%gs}
 
 function generatePath() {
-  const n = gs, N = n*n;
+  const n=gs, N=n*n;
   const adj = buildWilsonMaze(n);
+  // Get randomized path from 0 → N-1
   const p = extractPath(0, N-1, adj, N);
-  const minLen = {easy:8, medium:16, hard:32}[diff];
-  if (!p || p.length < minLen) return generatePath();
+  // If path too short, regenerate (Wilson's always finds one, but retry for length)
+  const minLen = {easy:8,medium:16,hard:32}[diff];
+  if (!p || p.length<minLen) return generatePath();
   return p;
 }
 
 function buildWilsonMaze(n) {
-  const N = n*n;
-  const inMaze = new Array(N).fill(false);
-  const adj = Array.from({length:N}, () => []);
-  inMaze[0] = true;
-  let remaining = N - 1;
+  const N=n*n;
+  const inMaze=new Array(N).fill(false);
+  const adj=Array.from({length:N},()=>[]);
+  inMaze[0]=true;
+  let remaining=N-1;
 
-  while (remaining > 0) {
-    let start = -1;
-    for (let a = 0; a < N*8; a++) {
-      const c = Math.floor(Math.random()*N);
-      if (!inMaze[c]) { start = c; break; }
+  while(remaining>0) {
+    let start=-1;
+    for(let a=0;a<N*8;a++){
+      const c=Math.floor(Math.random()*N);
+      if(!inMaze[c]){start=c;break}
     }
-    if (start === -1) break;
+    if(start===-1) break;
 
-    const walk = [start];
-    const walkIdx = new Map([[start, 0]]);
-    let cur = start, safety = 0;
+    const walk=[start];
+    const walkIdx=new Map([[start,0]]);
+    let cur=start, safety=0;
 
-    while (!inMaze[cur] && safety++ < N*N) {
-      const nb = gridNeighbors(cur, n);
-      const next = nb[Math.floor(Math.random()*nb.length)];
-      if (walkIdx.has(next)) {
-        const ls = walkIdx.get(next);
-        for (let i = ls+1; i < walk.length; i++) walkIdx.delete(walk[i]);
-        walk.length = ls+1;
+    while(!inMaze[cur] && safety++<N*N) {
+      const nb=gridNeighbors(cur,n);
+      const next=nb[Math.floor(Math.random()*nb.length)];
+      if(walkIdx.has(next)){
+        const ls=walkIdx.get(next);
+        for(let i=ls+1;i<walk.length;i++) walkIdx.delete(walk[i]);
+        walk.length=ls+1;
       } else {
-        walkIdx.set(next, walk.length);
+        walkIdx.set(next,walk.length);
         walk.push(next);
       }
-      cur = walk[walk.length-1];
+      cur=walk[walk.length-1];
     }
 
-    for (let i = 0; i < walk.length-1; i++) {
-      const a = walk[i], b = walk[i+1];
-      if (!adj[a].includes(b)) { adj[a].push(b); adj[b].push(a); }
-      if (!inMaze[a]) { inMaze[a] = true; remaining--; }
+    for(let i=0;i<walk.length-1;i++){
+      const a=walk[i],b=walk[i+1];
+      if(!adj[a].includes(b)){adj[a].push(b);adj[b].push(a);}
+      if(!inMaze[a]){inMaze[a]=true;remaining--;}
     }
-    if (!inMaze[cur]) { inMaze[cur] = true; remaining--; }
+    if(!inMaze[cur]){inMaze[cur]=true;remaining--;}
   }
   return adj;
 }
 
-function gridNeighbors(c, n) {
-  const r = rowOf(c), col = colOf(c), res = [];
-  if (r > 0)   res.push(idx(r-1,col));
-  if (r < n-1) res.push(idx(r+1,col));
-  if (col > 0)   res.push(idx(r,col-1));
-  if (col < n-1) res.push(idx(r,col+1));
+function gridNeighbors(cell,n) {
+  const r=rowOf(cell),c=colOf(cell),res=[];
+  if(r>0)   res.push(idx(r-1,c));
+  if(r<n-1) res.push(idx(r+1,c));
+  if(c>0)   res.push(idx(r,c-1));
+  if(c<n-1) res.push(idx(r,c+1));
   return res;
 }
 
-function extractPath(src, dst, adj, N) {
-  const parent = new Array(N).fill(-1);
-  const vis = new Array(N).fill(false);
-  vis[src] = true;
-  const q = [src]; let qi = 0;
-  while (qi < q.length) {
-    const u = q[qi++];
-    if (u === dst) break;
-    for (const v of shuffle([...adj[u]])) {
-      if (!vis[v]) { vis[v] = true; parent[v] = u; q.push(v); }
-    }
+function extractPath(src,dst,adj,N) {
+  const parent=new Array(N).fill(-1);
+  const vis=new Array(N).fill(false);
+  vis[src]=true;
+  const q=[src]; let qi=0;
+  while(qi<q.length){
+    const u=q[qi++];
+    if(u===dst) break;
+    const nb=shuffle([...adj[u]]);
+    for(const v of nb){if(!vis[v]){vis[v]=true;parent[v]=u;q.push(v);}}
   }
-  if (parent[dst] === -1 && dst !== src) return null;
-  const p = []; let c = dst;
-  while (c !== -1) { p.push(c); c = parent[c]; }
+  if(parent[dst]===-1&&dst!==src) return null;
+  const p=[]; let c=dst;
+  while(c!==-1){p.push(c);c=parent[c];}
   return p.reverse();
 }
 
-function shuffle(a) {
-  for (let i=a.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];
-  }
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
   return a;
 }
 
-/* ══════════════════════════════════════════════
-   HUD — dynamic multi-player cards
-══════════════════════════════════════════════ */
-function buildHUD() {
-  const hud = document.getElementById('mp-hud');
-  hud.innerHTML = '';
-
-  // Center timer — always present
-  const timer = document.createElement('div');
-  timer.className = 'hud-center';
-  timer.innerHTML = `
-    <div class="hud-phase" id="hud-phase">MEMORIZE</div>
-    <div class="ring-wrap">
-      <svg width="50" height="50" viewBox="0 0 50 50">
-        <circle class="r-track" cx="25" cy="25" r="21"/>
-        <circle class="r-prog" id="ring" cx="25" cy="25" r="21"
-          stroke-dasharray="131.9" stroke-dashoffset="0" stroke="var(--gp)"/>
-      </svg>
-      <div class="ring-num" id="ring-num">5</div>
-    </div>
-  `;
-
-  // Build player cards
-  const leftCards = [], rightCards = [];
-  pData.forEach((pd, pi) => {
-    const card = document.createElement('div');
-    card.className = 'mp-card';
-    card.id = `mc${pi}`;
-    card.style.setProperty('--pc', pd.color);
-    card.style.borderTopColor = pd.color;
-    card.style.borderTopWidth = '2px';
-    card.innerHTML = `
-      <div class="mc-lbl">${pd.name}</div>
-      <div class="mc-row">
-        <span class="mc-tok">${pd.symbol}</span>
-        <span class="mc-name" style="color:${pd.color}">${pd.name}</span>
-      </div>
-      <div class="mc-stat" id="ms${pi}">Waiting</div>
-      <div class="mc-streak" id="msk${pi}" style="color:${pd.color}"></div>
-      <div class="mc-wrongs" id="mwr${pi}"></div>
-      <div class="mc-tbar-wrap" id="mtbw${pi}" style="display:none">
-        <div class="mc-tbar" id="mtb${pi}" style="background:${pd.color}"></div>
-      </div>
-    `;
-    if (pi < Math.ceil(pData.length / 2)) leftCards.push(card);
-    else rightCards.push(card);
-  });
-
-  // Layout: left group | timer | right group
-  const leftGroup = document.createElement('div');
-  leftGroup.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex:1';
-  leftCards.forEach(c => leftGroup.appendChild(c));
-
-  const rightGroup = document.createElement('div');
-  rightGroup.style.cssText = 'display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;flex:1';
-  rightCards.forEach(c => rightGroup.appendChild(c));
-
-  hud.appendChild(leftGroup);
-  hud.appendChild(timer);
-  hud.appendChild(rightGroup);
-}
-
-function updateHUDs(playing) {
-  pData.forEach((pd, pi) => {
-    const card = document.getElementById(`mc${pi}`);
-    const stat = document.getElementById(`ms${pi}`);
-    const sk   = document.getElementById(`msk${pi}`);
-    const wr   = document.getElementById(`mwr${pi}`);
-    if (!card || !stat) return;
-
-    card.classList.toggle('active-turn', playing && pi === cur);
-    card.style.borderTopColor = pd.color;
-
-    if (!playing) {
-      stat.textContent = 'Memorizing...';
-    } else if (pi === cur) {
-      stat.textContent = '▶ ACTIVE';
-      card.style.background = pd.color + '0a';
-    } else {
-      stat.textContent = 'Waiting';
-      card.style.background = '';
-    }
-
-    if (pi !== cur) card.style.background = '';
-
-    const p = players[pi];
-    if (p) {
-      sk.textContent = (p.streak > 1 && pi === cur) ? `${p.streak} ✓` : '';
-      wr.textContent = p.wrongs > 0 ? `${p.wrongs} ✗` : '';
-    }
-  });
-}
-
-/* ══════════════════════════════════════════════
-   GRID
-══════════════════════════════════════════════ */
+/* ══════════════════════════════════════
+   GRID BUILD
+══════════════════════════════════════ */
 function buildGrid() {
-  const maze = document.getElementById('maze');
-  const avail = Math.min(window.innerWidth - 44, 660);
-  const cs = Math.max(Math.floor((avail - (gs+1)*2) / gs), 28);
-  maze.style.gridTemplateColumns = `repeat(${gs},${cs}px)`;
-  maze.style.setProperty('--icon-size', Math.max(Math.floor(cs*0.52),11)+'px');
-  maze.innerHTML = '';
-  const end = gs*gs-1;
-  for (let i = 0; i < gs*gs; i++) {
-    const el = document.createElement('div');
-    el.className = 'cell';
-    el.style.width = cs+'px';
-    el.style.height = cs+'px';
-    el.dataset.i = i;
-    if (i === 0)   el.classList.add('start-c');
-    if (i === end) el.classList.add('end-c');
-    el.addEventListener('click', () => onCellClick(i));
+  const maze=document.getElementById('maze');
+  const avail=Math.min(window.innerWidth-44,640);
+  const cs=Math.max(Math.floor((avail-(gs+1)*2)/gs),28);
+  // Scale icon size to cell
+  const iconSize=Math.max(Math.floor(cs*0.55),12)+'px';
+  maze.style.gridTemplateColumns=`repeat(${gs},${cs}px)`;
+  maze.innerHTML='';
+  const end=gs*gs-1;
+  for(let i=0;i<gs*gs;i++){
+    const el=document.createElement('div');
+    el.className='cell';
+    el.style.width=cs+'px';
+    el.style.height=cs+'px';
+    el.style.setProperty('--icon-size',iconSize);
+    el.dataset.i=i;
+    if(i===0) el.classList.add('start-c');
+    if(i===end) el.classList.add('end-c');
+    el.addEventListener('click',()=>onCellClick(i));
     maze.appendChild(el);
   }
 }
 
-function cell(i) { return document.querySelector(`.cell[data-i="${i}"]`); }
+function cell(i){return document.querySelector(`.cell[data-i="${i}"]`)}
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    PROGRESS BAR
-══════════════════════════════════════════════ */
+══════════════════════════════════════ */
 function updateProgress() {
-  const best = Math.max(...players.map(p => path.indexOf(p.pos)));
-  const pct = path.length > 1 ? Math.round((Math.max(best,0)/(path.length-1))*100) : 0;
-  const fill = document.getElementById('prog-fill');
-  fill.style.width = pct + '%';
-  fill.style.background = pData[cur]?.color || '#22c55e';
-  document.getElementById('prog-label').textContent =
-    `${Math.max(best,0)} / ${path.length-1} STEPS`;
+  // Show how far the leading player is
+  const p0idx = path.indexOf(players[0].pos);
+  const p1idx = path.indexOf(players[1].pos);
+  const leadIdx = Math.max(p0idx, p1idx, 0);
+  const pct = path.length>1 ? Math.round((leadIdx/(path.length-1))*100) : 0;
+  document.getElementById('prog-fill').style.width = pct+'%';
+  document.getElementById('prog-label-r').textContent =
+    `${leadIdx} / ${path.length-1} STEPS`;
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    MEMORY PHASE
-══════════════════════════════════════════════ */
+══════════════════════════════════════ */
 function startMemoryPhase() {
-  document.getElementById('veil').style.display = 'flex';
-  document.getElementById('hud-phase').textContent = 'MEMORIZE';
-  const banner = document.getElementById('turn-banner');
-  banner.textContent = `PATH HAS ${path.length-1} STEPS — MEMORIZE!`;
-  banner.className = 'turn-banner bn-mem';
+  document.getElementById('veil').style.display='flex';
+  document.getElementById('hud-phase').textContent='MEMORIZE';
+  const banner=document.getElementById('turn-banner');
+  banner.textContent=`PATH HAS ${path.length-1} STEPS — MEMORIZE!`;
+  banner.className='turn-banner mem-phase';
   updateHUDs(false);
 
-  path.forEach(i => {
-    if (i !== 0 && i !== gs*gs-1) cell(i)?.classList.add('path-show');
+  path.forEach(i=>{
+    if(i!==0&&i!==gs*gs-1) cell(i)?.classList.add('path-show');
   });
 
-  memSec = 5; ringSet(memSec, 5);
-  document.getElementById('veil-count').textContent = memSec;
+  memSec=5; ringSet(memSec,5);
+  document.getElementById('veil-count').textContent=memSec;
 
   clearInterval(memTimer);
-  memTimer = setInterval(() => {
+  memTimer=setInterval(()=>{
     memSec--;
-    ringSet(memSec, 5);
-    document.getElementById('veil-count').textContent = Math.max(memSec, 0);
-    if (memSec <= 0) { clearInterval(memTimer); endMemoryPhase(); }
-  }, 1000);
+    ringSet(memSec,5);
+    document.getElementById('veil-count').textContent=Math.max(memSec,0);
+    if(memSec<=0){clearInterval(memTimer);endMemoryPhase();}
+  },1000);
 }
 
 function endMemoryPhase() {
-  document.getElementById('veil').style.display = 'none';
-  path.forEach(i => cell(i)?.classList.remove('path-show'));
-  phase = 'play';
-  renderAll();
+  document.getElementById('veil').style.display='none';
+  path.forEach(i=>cell(i)?.classList.remove('path-show'));
+  phase='play';
+  renderPlayers();
   startTurn();
 }
 
-/* ══════════════════════════════════════════════
-   TURN SYSTEM
-   Rotate: cur → (cur+1)%n → ...
-   Sticky: player keeps turn until wrong/timeout
-══════════════════════════════════════════════ */
-const CIRC = 131.9;
-function ringSet(val, max) {
-  const ring = document.getElementById('ring');
-  ring.style.strokeDashoffset = CIRC - (val/max)*CIRC;
-  ring.style.stroke = pData[cur]?.color || '#22c55e';
-  document.getElementById('ring-num').textContent = Math.max(val, 0);
+/* ══════════════════════════════════════
+   TURN SYSTEM — STICKY
+   Player keeps turn until wrong block or timeout
+══════════════════════════════════════ */
+const CIRC=131.9;
+function ringSet(val,max){
+  document.getElementById('ring').style.strokeDashoffset=CIRC-(val/max)*CIRC;
+  document.getElementById('ring-num').textContent=Math.max(val,0);
+}
+
+function updateHUDs(playing) {
+  const h1=document.getElementById('h1'),h2=document.getElementById('h2');
+  const s1=document.getElementById('st1'),s2=document.getElementById('st2');
+  if(!playing){
+    h1.classList.remove('active-turn');h2.classList.remove('active-turn');
+    s1.textContent='Memorizing...';s2.textContent='Memorizing...';return;
+  }
+  h1.classList.toggle('active-turn',cur===0);
+  h2.classList.toggle('active-turn',cur===1);
+  s1.textContent=cur===0?'▶ ACTIVE':'On hold';
+  s2.textContent=cur===1?'▶ ACTIVE':'On hold';
+  // streaks
+  document.getElementById('sk1').textContent=
+    (players[0].streak>1&&cur===0)?`${players[0].streak} step streak`:'';
+  document.getElementById('sk2').textContent=
+    (players[1].streak>1&&cur===1)?`${players[1].streak} step streak`:'';
+  // wrong counts
+  document.getElementById('wr1').textContent=
+    players[0].wrongs>0?`${players[0].wrongs} mistake${players[0].wrongs>1?'s':''}  `:'' ;
+  document.getElementById('wr2').textContent=
+    players[1].wrongs>0?`${players[1].wrongs} mistake${players[1].wrongs>1?'s':''}`:'' ;
 }
 
 function startTurn() {
-  if (phase !== 'play') return;
+  if(phase!=='play') return;
   updateHUDs(true);
-  const pd = pData[cur];
-  document.getElementById('hud-phase').textContent = pd.name.split(' ')[0];
-
-  const banner = document.getElementById('turn-banner');
-  const pathPos = path.indexOf(players[cur].pos);
-  const remaining = path.length - 1 - pathPos;
-  banner.textContent = `${pd.name} — ${remaining} STEP${remaining!==1?'S':''} TO FINISH`;
-  banner.style.borderColor = pd.color;
-  banner.style.color = pd.color;
-  banner.style.background = pd.color + '0a';
-  banner.className = 'turn-banner';
-
+  const name=pData[cur].name;
+  document.getElementById('hud-phase').textContent=name.split(' ')[0];
+  const banner=document.getElementById('turn-banner');
+  const pathPos=path.indexOf(players[cur].pos);
+  const remaining=path.length-1-pathPos;
+  banner.textContent=`${name} — ${remaining} STEP${remaining!==1?'S':''} TO FINISH`;
+  banner.className=`turn-banner p${cur+1}-on`;
   resetTimerUI();
   startTurnTimer();
   highlightMoves();
-  updateProgress();
 }
 
-function resetTimerUI() {
-  pData.forEach((_, pi) => {
-    const tbw = document.getElementById(`mtbw${pi}`);
-    const tb  = document.getElementById(`mtb${pi}`);
-    if (!tbw || !tb) return;
-    tb.style.transition = 'none';
-    tb.style.width = '100%';
-    tbw.style.display = 'none';
+function resetTimerUI(){
+  [1,2].forEach(p=>{
+    const tb=document.getElementById(`tb${p}`),tbw=document.getElementById(`tb${p}w`);
+    tb.style.transition='none';tb.style.width='100%';tbw.style.display='none';
   });
 }
 
-function startTurnTimer() {
-  turnSec = 5;
-  ringSet(turnSec, 5);
-
-  const tbw = document.getElementById(`mtbw${cur}`);
-  const tb  = document.getElementById(`mtb${cur}`);
-  if (tbw && tb) {
-    tbw.style.display = 'block';
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      tb.style.transition = 'width 5s linear';
-      tb.style.width = '0%';
-    }));
-  }
-
+function startTurnTimer(){
+  turnSec=5; ringSet(turnSec,5);
+  const tbw=document.getElementById(`tb${cur+1}w`),tb=document.getElementById(`tb${cur+1}`);
+  tbw.style.display='block';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    tb.style.transition='width 5s linear';tb.style.width='0%';
+  }));
   clearInterval(turnTimer);
-  turnTimer = setInterval(() => {
-    turnSec--;
-    ringSet(turnSec, 5);
-    if (turnSec <= 0) { clearInterval(turnTimer); handleWrongMove(-1, true); }
-  }, 1000);
+  turnTimer=setInterval(()=>{
+    turnSec--;ringSet(turnSec,5);
+    if(turnSec<=0){clearInterval(turnTimer);handleWrongMove(-1,true);}
+  },1000);
 }
 
-function refreshTimer() {
-  clearInterval(turnTimer);
-  resetTimerUI();
-  startTurnTimer();
-}
+function refreshTimer(){clearInterval(turnTimer);resetTimerUI();startTurnTimer();}
 
-function nextPlayer() {
-  cur = (cur + 1) % numPlayers;
-  clearHighlights();
-  startTurn();
-}
+function switchPlayer(){cur=1-cur;clearHighlights();startTurn();}
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    MOVES
-══════════════════════════════════════════════ */
-function getAdj(pos) {
-  const r=rowOf(pos), c=colOf(pos), res=[];
-  if (r>0)    res.push(idx(r-1,c));
-  if (r<gs-1) res.push(idx(r+1,c));
-  if (c>0)    res.push(idx(r,c-1));
-  if (c<gs-1) res.push(idx(r,c+1));
+══════════════════════════════════════ */
+function getAdj(pos){
+  const r=rowOf(pos),c=colOf(pos),res=[];
+  if(r>0)    res.push(idx(r-1,c));
+  if(r<gs-1) res.push(idx(r+1,c));
+  if(c>0)    res.push(idx(r,c-1));
+  if(c<gs-1) res.push(idx(r,c+1));
   return res;
 }
 
-function highlightMoves() {
-  if (phase !== 'play') return;
-  const p = players[cur];
-  getAdj(p.pos).forEach(ni => {
-    if (!p.blocked.has(ni)) cell(ni)?.classList.add('hint');
-  });
+function highlightMoves(){
+  if(phase!=='play') return;
+  const p=players[cur];
+  getAdj(p.pos).forEach(ni=>{if(!p.blocked.has(ni)) cell(ni)?.classList.add('hint');});
 }
 
-function clearHighlights() {
-  document.querySelectorAll('.cell.hint').forEach(c => c.classList.remove('hint'));
+function clearHighlights(){
+  document.querySelectorAll('.cell.hint').forEach(c=>c.classList.remove('hint'));
 }
 
-function onCellClick(ni) {
-  if (phase !== 'play' || moving) return;
-  if (!getAdj(players[cur].pos).includes(ni)) return;
+function onCellClick(ni){
+  if(phase!=='play'||moving) return;
+  if(!getAdj(players[cur].pos).includes(ni)) return;
   doMove(ni);
 }
 
-function doMove(ni) {
-  if (phase !== 'play' || moving) return;
-  const p = players[cur];
-  if (p.blocked.has(ni)) return;
+function doMove(ni){
+  if(phase!=='play'||moving) return;
+  const p=players[cur];
+  if(p.blocked.has(ni)) return;
 
-  moving = true;
+  moving=true;
   clearInterval(turnTimer);
   clearHighlights();
 
-  const old = p.pos;
-
-  // Block old position (forward-only movement)
-  if (old !== 0) {
+  const old=p.pos;
+  if(old!==0){
     p.blocked.add(old);
-    const oc = cell(old);
-    oc.classList.remove('occupied','start-c','end-c');
+    const oc=cell(old);
+    oc.classList.remove('p1','p2','both','start-c','end-c');
     oc.classList.add('blocked');
     removeIcon(oc);
   } else {
-    const oc = cell(old);
-    oc.classList.remove('occupied');
+    const oc=cell(old);
+    oc.classList.remove('p1','p2','both');
     oc.classList.add('start-c');
     removeIcon(oc);
   }
 
-  if (pathSet.has(ni)) {
-    // ── CORRECT ──
-    p.pos = ni;
-    p.streak++;
-    p.maxStreak = Math.max(p.maxStreak, p.streak);
-    renderAll();
+  if(pathSet.has(ni)){
+    p.pos=ni; p.streak++; p.maxStreak=Math.max(p.maxStreak,p.streak);
+    renderPlayers();
     updateProgress();
-
-    if (ni === gs*gs-1) {
-      phase = 'done';
-      setTimeout(() => showWin(cur), 500);
-      return;
-    }
-
+    if(ni===gs*gs-1){phase='done';setTimeout(()=>showWin(cur),500);return;}
     cell(ni)?.classList.add('ok-anim');
-    setTimeout(() => cell(ni)?.classList.remove('ok-anim'), 200);
-
-    // Update banner
-    const pathPos = path.indexOf(p.pos);
-    const remaining = path.length - 1 - pathPos;
-    const banner = document.getElementById('turn-banner');
-    banner.textContent = `${pData[cur].name} — ${remaining} STEP${remaining!==1?'S':''} TO FINISH`;
-
-    moving = false;
+    setTimeout(()=>cell(ni)?.classList.remove('ok-anim'),200);
+    moving=false;
     updateHUDs(true);
+    // Update banner with remaining steps
+    const pathPos=path.indexOf(p.pos);
+    const remaining=path.length-1-pathPos;
+    const banner=document.getElementById('turn-banner');
+    banner.textContent=`${pData[cur].name} — ${remaining} STEP${remaining!==1?'S':''} TO FINISH`;
+    banner.className=`turn-banner p${cur+1}-on`;
     refreshTimer();
     highlightMoves();
-
   } else {
-    // ── WRONG ──
     p.wrongs++;
     cell(ni)?.classList.add('wrong-anim');
-    handleWrongMove(ni, false);
+    handleWrongMove(ni,false);
   }
 }
 
-function handleWrongMove(ni, timedOut) {
-  if (!timedOut && ni >= 0) setTimeout(() => finishWrong(ni, timedOut), 680);
-  else finishWrong(ni, timedOut);
+function handleWrongMove(ni,timedOut){
+  if(!timedOut&&ni>=0) setTimeout(()=>finishWrong(ni,timedOut),680);
+  else finishWrong(ni,timedOut);
 }
 
-function finishWrong(ni, timedOut) {
-  if (ni >= 0) cell(ni)?.classList.remove('wrong-anim');
+function finishWrong(ni,timedOut){
+  if(ni>=0) cell(ni)?.classList.remove('wrong-anim');
+  const p=players[cur];
+  const old=p.pos;
 
-  const p = players[cur];
-  const old = p.pos;
-
-  // Clear this player's trail
-  if (old !== 0) { p.blocked.delete(old); cell(old)?.classList.remove('blocked'); }
+  if(old!==0){p.blocked.delete(old);cell(old)?.classList.remove('blocked');}
   p.blocked.clear();
+  document.querySelectorAll('.cell.blocked').forEach(c=>c.classList.remove('blocked'));
+  players[1-cur].blocked.forEach(bi=>cell(bi)?.classList.add('blocked'));
 
-  // Re-sync blocked cells: remove all, reapply other players' blocks
-  document.querySelectorAll('.cell.blocked').forEach(c => c.classList.remove('blocked'));
-  players.forEach((pl, pi) => {
-    if (pi !== cur) pl.blocked.forEach(bi => cell(bi)?.classList.add('blocked'));
-  });
-
-  p.pos = 0;
-  p.streak = 0;
-  renderAll();
+  p.pos=0; p.streak=0;
+  renderPlayers();
   updateProgress();
   updateHUDs(true);
 
-  const nextName = pData[(cur+1) % numPlayers].name;
-  const banner = document.getElementById('turn-banner');
-  if (timedOut) {
-    banner.textContent = `${pData[cur].name} TIMED OUT — ${nextName} GOES NEXT`;
-    toast(`${pData[cur].name} timed out — ${nextName} takes over.`);
-  } else {
-    banner.textContent = `${pData[cur].name} WRONG BLOCK — ${nextName} GOES NEXT`;
-    toast(QUIPS[Math.floor(Math.random()*QUIPS.length)]);
-  }
-  banner.style.borderColor = 'var(--red)';
-  banner.style.color = 'var(--red)';
-  banner.style.background = 'rgba(185,28,28,.04)';
+  const banner=document.getElementById('turn-banner');
+  banner.textContent=timedOut
+    ?`${pData[cur].name} TIMED OUT — ${pData[1-cur].name} TAKES OVER`
+    :`${pData[cur].name} WRONG BLOCK — ${pData[1-cur].name} TAKES OVER`;
+  banner.className='turn-banner penalty';
 
-  moving = false;
-  resetTimerUI();
-  setTimeout(() => nextPlayer(), 800);
+  if(!timedOut) toast(QUIPS[Math.floor(Math.random()*QUIPS.length)]);
+  else toast(`${pData[cur].name} timed out — ${pData[1-cur].name} takes control.`);
+
+  moving=false; resetTimerUI();
+  setTimeout(()=>switchPlayer(),800);
 }
 
-/* ══════════════════════════════════════════════
-   RENDER — place all player icons on grid
-══════════════════════════════════════════════ */
-function removeIcon(el) {
-  el.querySelectorAll('.player-icon').forEach(i => i.remove());
-}
+function removeIcon(el){const i=el.querySelector('.player-icon');if(i)i.remove();}
 
-function renderAll() {
-  // Clear all occupied markers
-  document.querySelectorAll('.cell.occupied').forEach(c => {
-    c.classList.remove('occupied');
-    removeIcon(c);
-    c.style.removeProperty('--cell-accent');
-    c.style.removeProperty('background');
-    c.style.removeProperty('box-shadow');
+function renderPlayers(){
+  document.querySelectorAll('.cell.p1,.cell.p2,.cell.both').forEach(c=>{
+    c.classList.remove('p1','p2','both');removeIcon(c);
   });
+  const [a,b]=[players[0].pos,players[1].pos];
 
-  // Group players by position
-  const posMap = new Map(); // pos → [pi, ...]
-  players.forEach((p, pi) => {
-    if (!posMap.has(p.pos)) posMap.set(p.pos, []);
-    posMap.get(p.pos).push(pi);
-  });
-
-  posMap.forEach((pis, pos) => {
-    const el = cell(pos);
-    if (!el) return;
-
-    // If multiple players on same cell, show stacked icons
-    el.classList.add('occupied');
-    const mainColor = pData[pis[0]].color;
-    el.style.setProperty('--cell-accent', mainColor);
-    el.style.background = pData[pis[0]].colorDark || '#061a0c';
-    el.style.boxShadow = `inset 0 0 0 2px ${mainColor}`;
-
-    removeIcon(el);
-    const combined = pis.map(pi => pData[pi].symbol).join('');
-    const icon = document.createElement('span');
-    icon.className = 'player-icon';
-    icon.style.fontSize = pis.length > 1 ? 'calc(var(--icon-size,14px) * 0.7)' : 'var(--icon-size,14px)';
-    icon.textContent = combined;
+  function place(ci, sym, cls){
+    const el=cell(ci);if(!el)return;
+    el.classList.add(cls);removeIcon(el);
+    const icon=document.createElement('span');
+    icon.className='player-icon';
+    icon.style.fontSize='var(--icon-size,15px)';
+    icon.textContent=sym;
     el.appendChild(icon);
-  });
+  }
+
+  if(a===b){
+    place(a, pData[0].symbol, 'both');
+  } else {
+    place(a, pData[0].symbol, 'p1');
+    place(b, pData[1].symbol, 'p2');
+  }
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    WIN
-══════════════════════════════════════════════ */
+══════════════════════════════════════ */
 function showWin(pi) {
+  seriesWins[pi]++;
+
+  // Update persistent scoreboard
+  document.getElementById('sb1').textContent=seriesWins[0];
+  document.getElementById('sb2').textContent=seriesWins[1];
+  document.getElementById('score-badge').style.display='flex';
+
   showScreen('s-win');
-  const pd = pData[pi];
-  document.getElementById('win-tok').textContent = pd.symbol;
-  document.getElementById('win-h').textContent = `${pd.name} WINS!`;
-  document.getElementById('win-h').style.color = pd.color;
 
-  const winner = players[pi];
-  const totalWrongs = players.reduce((s,p) => s+p.wrongs, 0);
-  document.getElementById('ws-path').textContent = (path.length-1) + ' steps';
-  document.getElementById('ws-path').style.color = pd.color;
-  document.getElementById('ws-mistakes').textContent = winner.wrongs;
-  document.getElementById('ws-streak').textContent = winner.maxStreak;
-  document.getElementById('ws-streak').style.color = pd.color;
-  document.getElementById('ws-total').textContent = totalWrongs;
+  document.getElementById('win-tok').textContent=pData[pi].symbol;
+  document.getElementById('win-h').textContent=`${pData[pi].name} WINS!`;
 
-  spawnParticles(pd.color);
+  // Stats
+  const winner=players[pi], loser=players[1-pi];
+  document.getElementById('ws-path').textContent=path.length-1+' steps';
+  document.getElementById('ws-mistakes').textContent=winner.wrongs;
+  document.getElementById('ws-streak').textContent=winner.maxStreak;
+  document.getElementById('ws-total').textContent=(winner.wrongs+loser.wrongs);
+
+  // Scoreboard
+  document.getElementById('sc-n1').textContent=pData[0].symbol+' '+pData[0].name;
+  document.getElementById('sc-n2').textContent=pData[1].name+' '+pData[1].symbol;
+  document.getElementById('sc-s1').textContent=seriesWins[0];
+  document.getElementById('sc-s2').textContent=seriesWins[1];
+
+  spawnParticles();
 }
 
-function spawnParticles(color) {
-  const wrap = document.getElementById('win-wrap');
-  wrap.querySelectorAll('.particle').forEach(p => p.remove());
-  for (let i = 0; i < 50; i++) {
-    const p = document.createElement('div');
-    p.className = 'particle';
-    p.style.left  = Math.random()*100+'%';
-    p.style.top   = Math.random()*100+'%';
-    const ang = Math.random()*Math.PI*2, dist = 40+Math.random()*120;
-    p.style.setProperty('--px', Math.cos(ang)*dist+'px');
-    p.style.setProperty('--py', Math.sin(ang)*dist+'px');
-    p.style.background = Math.random()>.4 ? color : '#edeae3';
-    p.style.animationDelay    = Math.random()*.5+'s';
-    p.style.animationDuration = .9+Math.random()*1.4+'s';
-    const sz = 2+Math.random()*5;
-    p.style.width = sz+'px'; p.style.height = sz+'px';
+function spawnParticles(){
+  const wrap=document.getElementById('win-wrap');
+  wrap.querySelectorAll('.particle').forEach(p=>p.remove());
+  for(let i=0;i<44;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.style.left=Math.random()*100+'%';p.style.top=Math.random()*100+'%';
+    const ang=Math.random()*Math.PI*2,dist=45+Math.random()*115;
+    p.style.setProperty('--px',Math.cos(ang)*dist+'px');
+    p.style.setProperty('--py',Math.sin(ang)*dist+'px');
+    p.style.background=Math.random()>.5?'#22c55e':'#edeae3';
+    p.style.animationDelay=Math.random()*.5+'s';
+    p.style.animationDuration=.9+Math.random()*1.4+'s';
+    const sz=2+Math.random()*5;p.style.width=sz+'px';p.style.height=sz+'px';
     wrap.appendChild(p);
   }
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    TOAST
-══════════════════════════════════════════════ */
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
+══════════════════════════════════════ */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
   clearTimeout(toastID);
-  toastID = setTimeout(() => t.classList.remove('show'), 3400);
+  toastID=setTimeout(()=>t.classList.remove('show'),3400);
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    NAVIGATION
-══════════════════════════════════════════════ */
-function showScreen(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+══════════════════════════════════════ */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
 
-function playAgain() {
-  clearInterval(memTimer); clearInterval(turnTimer);
-  const fp = Math.floor(Math.random() * numPlayers);
-  cur = fp;
-  doAnnounce(fp);
+function playAgain(){
+  clearInterval(memTimer);clearInterval(turnTimer);
+  proceedToStartSelect();
 }
 
-function goSetup() {
-  clearInterval(memTimer); clearInterval(turnTimer);
+function goSetup(){
+  clearInterval(memTimer);clearInterval(turnTimer);
   showScreen('s-setup');
 }
 
-/* ══════════════════════════════════════════════
+/* ══════════════════════════════════════
    KEYBOARD
-══════════════════════════════════════════════ */
-document.addEventListener('keydown', e => {
-  if (phase !== 'play' || moving) return;
-  const p = players[cur];
-  const r = rowOf(p.pos), c = colOf(p.pos);
-  let t = -1;
-  if (e.key==='ArrowUp'    && r>0)    t = idx(r-1,c);
-  if (e.key==='ArrowDown'  && r<gs-1) t = idx(r+1,c);
-  if (e.key==='ArrowLeft'  && c>0)    t = idx(r,c-1);
-  if (e.key==='ArrowRight' && c<gs-1) t = idx(r,c+1);
-  if (t >= 0) { e.preventDefault(); doMove(t); }
+══════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(phase!=='play'||moving) return;
+  const p=players[cur];
+  const r=rowOf(p.pos),c=colOf(p.pos);
+  let t=-1;
+  if(e.key==='ArrowUp'    &&r>0)    t=idx(r-1,c);
+  if(e.key==='ArrowDown'  &&r<gs-1) t=idx(r+1,c);
+  if(e.key==='ArrowLeft'  &&c>0)    t=idx(r,c-1);
+  if(e.key==='ArrowRight' &&c<gs-1) t=idx(r,c+1);
+  if(t>=0){e.preventDefault();doMove(t);}
 });
-
-/* init on load */
-document.getElementById('count-display').textContent = numPlayers;
 </script>
 </body>
 </html>

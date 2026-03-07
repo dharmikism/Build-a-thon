@@ -10,7 +10,7 @@ const games = [
     description: 'Multiplayer counting game where players remember rules created during the game. Count 1 to N, create rules at max number, last player wins!',
     icon: '🧠',
     players: '3-10 players',
-    url: 'memory-battle-game/public/memory-battle.html'
+    url: 'memory-battle-game/public/index.html'
   },
   {
     id: 'memory-game-2',
@@ -23,7 +23,7 @@ const games = [
   {
     id: 'game-3',
     name: 'Game 3',
-    description: 'Another exciting game to play!',
+    description: 'Multiplayer memory game where players flip cards to find matching pairs. Use your own photos to create the card deck. Remember card positions, match pairs, and score points. Player with the most matches wins!',
     icon: '🎯',
     players: '1-4 players',
     url: 'files/game3.html'
