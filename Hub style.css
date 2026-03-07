@@ -1,0 +1,260 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Mono:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --black: #0a0a0a;
+  --white: #f5f5f0;
+  --grey-dark: #1c1c1c;
+  --grey-mid: #3a3a3a;
+  --grey-light: #c8c8c0;
+  --grey-ultra: #e8e8e3;
+  --accent: #0a0a0a;
+
+  --card-radius: 12px;
+  --card-shadow: 0 8px 32px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.08);
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--black);
+  font-family: 'DM Mono', monospace;
+  -webkit-font-smoothing: antialiased;
+}
+
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* ================================================================
+   HUB SCREEN
+================================================================ */
+.hub-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.hub-header {
+  text-align: center;
+  animation: slideUp 0.8s ease-out;
+}
+
+.hub-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 10vw, 72px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.hub-subtitle {
+  font-size: 14px;
+  color: var(--grey-mid);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ================================================================
+   GAMES GRID
+================================================================ */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  animation: slideUp 0.8s ease-out 0.2s both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-card {
+  background: var(--white);
+  border: 2px solid var(--grey-light);
+  border-radius: var(--card-radius);
+  padding: 30px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: var(--card-shadow);
+  animation: cardSlideUp 0.6s ease-out both;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.game-card:nth-child(1) { animation-delay: 0.3s; }
+.game-card:nth-child(2) { animation-delay: 0.4s; }
+.game-card:nth-child(3) { animation-delay: 0.5s; }
+.game-card:nth-child(4) { animation-delay: 0.6s; }
+.game-card:nth-child(5) { animation-delay: 0.7s; }
+.game-card:nth-child(n+6) { animation-delay: 0.8s; }
+
+.game-card:hover {
+  border-color: var(--black);
+  background: var(--grey-ultra);
+  transform: translateY(-8px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+.game-icon {
+  font-size: 48px;
+  text-align: center;
+}
+
+.game-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--black);
+  letter-spacing: -0.01em;
+}
+
+.game-description {
+  font-size: 12px;
+  color: var(--grey-mid);
+  line-height: 1.6;
+  flex-grow: 1;
+}
+
+.game-players {
+  font-size: 11px;
+  color: var(--grey-light);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding-top: 10px;
+  border-top: 1px solid var(--grey-light);
+}
+
+.play-btn {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-transform: uppercase;
+  margin-top: 10px;
+}
+
+.play-btn:hover {
+  background: var(--grey-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.play-btn:active {
+  transform: translateY(0);
+}
+
+/* ================================================================
+   HUB FOOTER
+================================================================ */
+.hub-footer {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid var(--grey-light);
+}
+
+.hub-footer p {
+  font-size: 12px;
+  color: var(--grey-mid);
+  letter-spacing: 0.05em;
+}
+
+/* ================================================================
+   GAME CONTAINER
+================================================================ */
+#gameContainer {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media (max-width: 768px) {
+  .hub-container {
+    padding: 30px 16px;
+    gap: 40px;
+  }
+
+  .hub-title {
+    font-size: 42px;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .game-card {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hub-container {
+    padding: 20px 12px;
+    gap: 30px;
+  }
+
+  .hub-title {
+    font-size: 32px;
+  }
+
+  .game-card {
+    padding: 20px;
+  }
+
+  .game-icon {
+    font-size: 40px;
+  }
+
+  .game-card h2 {
+    font-size: 20px;
+  }
+}
