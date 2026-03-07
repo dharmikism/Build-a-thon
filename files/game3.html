@@ -2,20 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <!-- Makes the game look great on mobile devices too -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Memory Challenge</title>
-  <!-- Google Fonts: Playfair Display for elegance, DM Mono for a techy stat feel -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Mono:wght@300;500&display=swap" rel="stylesheet"/>
-  <!-- Link to our stylesheet -->
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-
-  <!-- ============================================================
-       SCREEN 1 — CAMERA CAPTURE SCREEN
-       The first screen the user sees. They take photos here.
-  ============================================================ -->
   <div id="capture-screen" class="screen active">
     <div class="bg-grid"></div>
 
@@ -31,14 +23,12 @@
       <!-- Live camera preview -->
       <div class="camera-wrapper">
         <video id="camera-feed" autoplay playsinline></video>
-        <!-- Viewfinder corner decorations -->
         <div class="viewfinder">
           <span class="corner tl"></span>
           <span class="corner tr"></span>
           <span class="corner bl"></span>
           <span class="corner br"></span>
         </div>
-        <!-- Hidden canvas: used to grab a still frame from the video feed -->
         <canvas id="snapshot-canvas" style="display:none;"></canvas>
       </div>
 
@@ -47,16 +37,11 @@
         <span id="photo-count">0</span>
         <span class="count-label">&nbsp;/ 6 photos captured</span>
       </div>
-
-      <!-- Thumbnails of captured photos appear here -->
       <div id="thumbnail-strip" class="thumbnail-strip"></div>
-
-      <!-- Instruction text -->
       <p id="capture-instructions" class="capture-instructions">
         Take between <strong>4 and 6 photos</strong> to build your card deck.
       </p>
 
-      <!-- Action buttons -->
       <div class="capture-buttons">
         <button id="snap-btn" class="btn btn-primary" disabled>
           <span class="btn-icon">◎</span>&nbsp; Capture Photo
@@ -69,9 +54,6 @@
       <p class="camera-note">Camera permission required &middot; Min 4 photos</p>
     </div>
   </div>
-
-
-<!-- PLAYER SELECTION SCREEN -->
   <div id="player-select-screen" class="screen">
     <div class="bg-grid"></div>
 
@@ -88,10 +70,6 @@
   </div>
 
 
-  <!-- ============================================================
-       SCREEN 2 — GAME SCREEN
-       Hidden until the user presses "Start Game".
-  ============================================================ -->
   <div id="game-screen" class="screen">
     <div class="bg-grid"></div>
 
@@ -116,21 +94,12 @@
 
       <button id="restart-btn" class="btn btn-ghost">&#x21BA; Restart</button>
     </header>
-    <!-- TURN INDICATOR -->
-<div id="turn-indicator"></div>
-
-<!-- SCOREBOARD -->
-<div id="scoreboard"></div>
-
-    <!-- Cards are injected here by JavaScript -->
+    <div id="turn-indicator"></div>
+    <div id="scoreboard"></div>
     <main id="card-grid" class="card-grid"></main>
   </div>
 
 
-  <!-- ============================================================
-       WIN POPUP OVERLAY
-       Shown when all pairs are matched.
-  ============================================================ -->
   <div id="win-overlay" class="win-overlay hidden">
     <div class="win-modal">
       <div class="win-stripe"></div>
@@ -153,8 +122,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Script loaded last so all HTML elements exist before JS runs -->
   <script src="script.js"></script>
 </body>
 </html>
