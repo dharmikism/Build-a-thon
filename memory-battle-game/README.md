@@ -1,5 +1,7 @@
 # Memory Battle - Multiplayer Memory Rule Game 🎮
 
+> 🏆 **3rd place** at the Sreenidhi University (SUH) Build-A-Thon, Founder's Day 2026
+
 A real-time multiplayer web game where players count 1→10, create rules that modify the sequence, and test their memory. Last player standing wins!
 
 ## 🎯 Game Overview
