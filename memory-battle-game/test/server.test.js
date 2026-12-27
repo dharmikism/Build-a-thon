@@ -73,7 +73,9 @@ async function startGame(names = ['Asha', 'Ben', 'Chitra']) {
 // Count from 1 to 10 correctly. Returns the index of the player who must add a rule.
 async function countToTen({ roomCode, players }) {
   for (let n = 1; n <= 10; n++) {
-    const turn = next(players[0], n === 10 ? 'ruleCreationTurn' : 'updateTurn');
+    // Wait for every player, so no test starts with an old event still on its way
+    const event = n === 10 ? 'ruleCreationTurn' : 'updateTurn';
+    const turn = Promise.all(players.map((player) => next(player, event)));
     players[(n - 1) % players.length].emit('playerMove', { roomCode, inputValue: String(n) });
     await turn;
   }
