@@ -14,6 +14,7 @@ app.use(express.static(path.join(__dirname, './public')));
 
 // Game state
 const rooms = {};
+const SEQUENCE_LENGTH = 10;
 
 // Helper function to generate room code
 function generateRoomCode() {
@@ -195,6 +196,16 @@ io.on('connection', (socket) => {
       return;
     }
 
+    if (room.currentNumber > SEQUENCE_LENGTH) {
+      socket.emit('error', 'Create a rule first');
+      return;
+    }
+
+    if (inputValue === undefined || inputValue === null) {
+      socket.emit('error', 'Enter an answer');
+      return;
+    }
+
     // Rebuild the current sequence from rules
     const sequence = rebuildSequence(room.rules);
     const expectedValue = sequence[room.currentNumber - 1];
@@ -235,7 +246,7 @@ io.on('connection', (socket) => {
     // Valid move
     room.currentNumber++;
 
-    if (room.currentNumber <= 10) {
+    if (room.currentNumber <= SEQUENCE_LENGTH) {
       // Continue the sequence
       moveToNextActivePlayer(room, roomCode);
     } else {
@@ -252,8 +263,6 @@ io.on('connection', (socket) => {
     const { roomCode, ruleData } = data;
     const room = rooms[roomCode];
 
-    console.log('addRule received. RoomCode:', roomCode, 'Rule:', ruleData.description);
-
     if (!room || !room.gameStarted) {
       socket.emit('error', 'Game not in progress');
       return;
@@ -262,6 +271,11 @@ io.on('connection', (socket) => {
     const currentPlayer = room.players[room.currentTurnIndex];
     if (currentPlayer.id !== socket.id) {
       socket.emit('error', 'Not your turn');
+      return;
+    }
+
+    if (room.currentNumber <= SEQUENCE_LENGTH) {
+      socket.emit('error', 'Finish counting first');
       return;
     }
 
@@ -316,6 +330,14 @@ io.on('connection', (socket) => {
               reason: 'Other players disconnected'
             });
             room.gameStarted = false;
+          } else if (playerIndex === room.currentTurnIndex) {
+            // Pass the turn on so the game does not wait for someone who left
+            moveToNextActivePlayer(room, roomCode);
+            if (room.currentNumber > SEQUENCE_LENGTH) {
+              io.to(roomCode).emit('ruleCreationTurn', {
+                playerName: room.players[room.currentTurnIndex].name
+              });
+            }
           }
         } else {
           // Remove from player list if game hasn't started

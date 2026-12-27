@@ -2,10 +2,11 @@
   "name": "memory-battle-game",
   "version": "1.0.0",
   "description": "Multiplayer Memory Rule Game with Room Codes",
-  "main": "server/server.js",
+  "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "test": "node --test"
   },
   "keywords": [
     "game",
@@ -17,8 +18,11 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^4.18.2",
-    "socket.io": "^4.5.4",
-    "cors": "^2.8.5"
+    "socket.io": "^4.5.4"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.4"
   }
 }

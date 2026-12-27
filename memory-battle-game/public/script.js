@@ -1,4 +1,4 @@
-const socket = io('https://bugandbabes.netlify.app/');
+const socket = io();
 
 // State
 let currentRoom = null;
